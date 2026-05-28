@@ -1,38 +1,50 @@
+/* ============================================================
+   BODY - Basistijl voor de hele pagina
+   ============================================================ */
 body {
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  margin: 0;
+  min-height: 100vh;          /* Pagina is minimaal zo hoog als het scherm */
+  font-family: Arial, sans-serif; /* Standaard lettertype voor de hele site */
+  margin: 0;                  /* Verwijdert standaard witruimte rondom de pagina */
   padding: 0;
-  background-image: url("../img/seamless-basket-weave-texture.png");
+  background-image: url("../img/seamless-basket-weave-texture.png"); /* Achtergrondtextuur */
   background-repeat: no-repeat;
   background-size: cover;
-  background-size: 100% 100%;
-  color: #fff;
+  background-size: 100% 100%; /* Achtergrond rekt uit over het volledige scherm */
+  color: #fff;                /* Standaard tekstkleur is wit */
   opacity: 1;
-  transition: s all;
+  transition: s all;          /* Overgangsanimatie (let op: 's' is hier een typfout, zou '0.3s' moeten zijn) */
   visibility: visible;
 }
 
+/* ============================================================
+   HEADER - De bovenste balk van de pagina
+   ============================================================ */
 header {
   display: flex;
-  position: relative;
+  position: relative;         /* Nodig zodat absolute kinderen zich hierop kunnen positioneren */
   text-align: center;
   padding-top: 100px;
-  padding: 90px;
-  background-image: url("../img/HeaderAndFooter.png");
+  padding: 90px;              /* Geeft de header genoeg hoogte voor de elementen erin */
+  background-image: url("../img/HeaderAndFooter.png"); /* Zelfde afbeelding als de footer */
   background-repeat: no-repeat;
   background-size: cover;
   background-size: 100% 100%;
-  box-shadow: 3px 3px 5px rgba( 0, 0, 0, 0.1); 
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1); /* Subtiele schaduw aan de onderkant */
 }
 
-.welcomeText{
-  position: absolute;
+/* ============================================================
+   WELKOMSTTEKST - Tekst linksboven in de header
+   ============================================================ */
+.welcomeText {
+  position: absolute;         /* Losgemaakt van de normale flow, handmatig geplaatst */
   left: 200px;
   top: 50px;
 }
 
-.SelfPhoto{
+/* ============================================================
+   PROFIELFOTO - Ronde foto linksboven in de header
+   ============================================================ */
+.SelfPhoto {
   display: flex;
   position: absolute;
   top: 0;
@@ -41,34 +53,59 @@ header {
   padding-top: 10px;
   width: 150px;
   height: 150px;
-  border-radius: 50%; 
+  border-radius: 50%;         /* Maakt de afbeelding perfect rond */
 }
 
-.git-image{
+/* ============================================================
+   GITHUB LOGO - Logo rechtsboven in de header
+   ============================================================ */
+.git-image {
   position: absolute;
   top: 0;
-  right: 0; 
+  right: 0;
   padding-right: 120px;
 }
 
-.git-image p{
+.git-image p {
   margin-top: -12px;
   color: white;
   text-decoration-line: none;
 }
 
-.git-image p:hover{
+.git-image p:hover {
   color: white;
-  text-decoration: underline;
+  text-decoration: underline; /* Onderstreping bij hover */
 }
 
-.Back{
+/* ============================================================
+   NAVIGATIEKNOPPEN - Gestapeld rechtsboven in de header
+   Elke knop heeft een andere 'top' waarde zodat ze onder
+   elkaar staan.
+   ============================================================ */
+
+/* Terug-knop */
+.Back {
   position: absolute;
   right: 10px;
   top: 20px;
   padding: 30px;
   padding-left: 30px;
-  padding-right: 30px;  
+  padding-right: 30px;
+  border: none;
+  background-color: #857B73;  /* Bruine achtergrondkleur */
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* CV-knop */
+.CV {
+  position: absolute;
+  right: 20px;
+  top: 35px;
+  padding: 5px;
+  padding-left: 20px;
+  padding-right: 20px;
   border: none;
   background-color: #857B73;
   color: #fff;
@@ -76,119 +113,119 @@ header {
   border-radius: 5px;
 }
 
-.CV{
-  position: absolute;
-  right: 20px;
-  top: 35px;
-  padding: 5px;
-  padding-left: 20px;
-  padding-right: 20px;  
-  border: none;
-  background-color: #857B73; 
-  color: #fff;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-.projects-go{
+/* Projecten-knop */
+.projects-go {
   position: absolute;
   right: 20px;
   top: 70px;
   padding: 5px;
   padding-left: 20px;
-  padding-right: 20px;  
+  padding-right: 20px;
   border: none;
-  background-color: #857B73; 
+  background-color: #857B73;
   color: #fff;
   cursor: pointer;
   border-radius: 5px;
 }
 
-.button-about{
+/* Over mij-knop */
+.button-about {
   position: absolute;
   right: 20px;
   top: 105px;
   padding: 5px;
   padding-left: 20px;
-  padding-right: 20px;  
+  padding-right: 20px;
   border: none;
-  background-color: #857B73; 
+  background-color: #857B73;
   color: #fff;
   cursor: pointer;
   border-radius: 5px;
 }
 
-.CV:hover{
+/* Hover-effecten voor de navigatieknoppen */
+.CV:hover,
+.button-about:hover,
+.Back:hover,
+.projects-go:hover {
   text-decoration: underline;
-  color: #33251B;
+  color: #33251B;             /* Donkerbruin bij hover */
 }
 
-.button-about:hover{
-  text-decoration: underline;
-  color: #33251B;
-}
-
-.Back:hover{
-  text-decoration: underline;
-  color: #33251B;
-  }
-
+/* ============================================================
+   GITHUB AFBEELDING - Grootte van het GitHub logo
+   ============================================================ */
 .git-image img {
-  width: 80px;
-  height: auto;
-  margin: 10px; 
-}
-
-.LinkToCode{
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  
-}
-
-.LinkToCode img{
-  width: 80px;
-  height: auto;
-}
-
-.LinkToCode p:hover{
-  color: black;
-}
-
-.GameEngineImage{
-  display: flex;
-  position: absolute;
-  top: 0;
-  right: 240px; 
   width: 80px;
   height: auto;
   margin: 10px;
 }
 
-.GameEngineText{
+/* ============================================================
+   LINK NAAR CODE - Knop/link rechtsboven op een projectpagina
+   ============================================================ */
+.LinkToCode {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.LinkToCode img {
+  width: 80px;
+  height: auto;
+}
+
+.LinkToCode p:hover {
+  color: black;
+}
+
+/* ============================================================
+   GAME ENGINE AFBEELDING & TEKST - Logo van de gebruikte
+   game engine, geplaatst naast het GitHub logo
+   ============================================================ */
+.GameEngineImage {
+  display: flex;
+  position: absolute;
+  top: 0;
+  right: 240px;
+  width: 80px;
+  height: auto;
+  margin: 10px;
+}
+
+.GameEngineText {
   display: flex;
   position: absolute;
   top: 75px;
-  right: 230px;   
+  right: 230px;
 }
 
-.TextProjectTitel{
+/* ============================================================
+   PROJECTTITEL - Grote witte koptekst op een projectpagina
+   ============================================================ */
+.TextProjectTitel {
   color: #fff;
   font-size: 35px;
 }
 
-.GameplayPic{
+/* ============================================================
+   AFBEELDINGEN OP PROJECTPAGINA'S
+   ============================================================ */
+
+/* Grote hoofdafbeelding van gameplay */
+.GameplayPic {
   width: 890px;
   height: 450px;
 }
 
-.GameplayPicOther{
-  display: flex;     
-  list-style: none; 
+/* Rij met kleinere gameplay-screenshots */
+.GameplayPicOther {
+  display: flex;
+  list-style: none;           /* Verwijdert de bolletjes van de lijst */
   padding-top: 20px;
   padding-right: 40px;
   margin: 0;
-  gap: 10px;       
+  gap: 10px;                  /* Ruimte tussen de afbeeldingen */
 }
 
 .GameplayPicOther img {
@@ -198,13 +235,17 @@ header {
   display: block;
 }
 
-.vpPic{
+/* Afbeelding voor een visueel project (bijv. visual programming) */
+.vpPic {
   width: 680px;
   height: 340px;
   max-width: 100%;
 }
 
-#btn-project{
+/* ============================================================
+   PROJECT KNOP - Knop met schuif-animatie bij hover
+   ============================================================ */
+#btn-project {
   font-weight: 600;
   background: transparent;
   color: #33251B;
@@ -214,65 +255,64 @@ header {
   transition: 0.5s;
   position: relative;
   z-index: 1;
-  overflow: hidden;
+  overflow: hidden;           /* Zorgt dat het ::before element niet buiten de knop valt */
 }
 
-#btn-project::before{
-  content:'';
+/* Pseudo-element dat van links naar rechts inschuift bij hover */
+#btn-project::before {
+  content: '';
   position: absolute;
   top: 0;
   left: 0;
-  width: 0;
+  width: 0;                   /* Begint onzichtbaar */
   height: 100%;
   transition: 0.5s;
   background: #33251B;
   z-index: -1;
 }
 
-#btn-project:hover:before{
+/* Bij hover vult het pseudo-element de volledige knopbreedte */
+#btn-project:hover::before {
   width: 100%;
 }
 
-#btn-project:hover{
-  color: #857B73;
+#btn-project:hover {
+  color: #857B73;             /* Tekst wordt lichter als de donkere achtergrond inschuift */
 }
 
-.projects-go:hover {
-  text-decoration: underline;
-  color: #33251B;
-}
-
-.CV:hover{
-  text-decoration: underline;
-  color: #33251B;
-}
-
-nav{
-  visibility: hidden;
+/* ============================================================
+   NAVIGATIE OVERLAY - Verborgen menu dat over de pagina heen
+   kan schuiven (bijv. hamburgermenu)
+   ============================================================ */
+nav {
+  visibility: hidden;         /* Volledig verborgen als het dicht is */
   position: absolute;
   background-image: url("../img/Backgroundtest2.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-size: 100% 100%;
   text-align: center;
-  opacity: 0;
-  transition: 1.5s all;
+  opacity: 0;                 /* Transparant zodat de fade-in werkt */
+  transition: 1.5s all;       /* Vloeiende overgang van 1.5 seconden bij openen/sluiten */
   top: 0;
   left: 0;
   bottom: 0;
-  right: 0;
+  right: 0;                   /* Bedekt het hele scherm */
 }
 
+/* ============================================================
+   OVER MIJ SECTIE - Flexbox rij met tekst en foto naast elkaar
+   ============================================================ */
 #AboutMe {
   display: flex;
-  flex-direction: row;
+  flex-direction: row;        /* Tekst en foto staan naast elkaar */
   align-items: center;
   gap: 40px;
   padding: 40px;
 }
 
 #AboutMe .aboutme-text {
-  flex: 1;
+  flex: 1;                    /* Tekst neemt de beschikbare ruimte in */
   text-align: left;
 }
 
@@ -285,26 +325,32 @@ nav{
   width: 300px;
   height: auto;
   border-radius: 10px;
-  flex-shrink: 0;
+  flex-shrink: 0;             /* Afbeelding krimpt niet mee als er weinig ruimte is */
 }
 
+/* ============================================================
+   SECTIE - Basisstijl voor alle inhoudsblokken op de pagina
+   ============================================================ */
 section {
   position: relative;
   padding: 30px;
   text-align: center;
-  background-color: #857B73;
+  background-color: #857B73; /* Bruine achtergrond */
   color: #33251B;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); /* Schaduw voor diepte */
   border-radius: 10px;
   margin: 20px;
-  margin-left: 200px;
+  margin-left: 200px;         /* Ruime zijmarges zodat de sectie niet te breed is */
   margin-right: 200px;
 }
 
-.Project-Title{
+.Project-Title {
   color: #33251B;
 }
 
+/* ============================================================
+   INTRODUCTIE SECTIE - Sectie met een eigen achtergrondafbeelding
+   ============================================================ */
 #about {
   display: flex;
   flex-direction: column;
@@ -317,69 +363,81 @@ section {
   border-radius: 10px;
 }
 
+/* ============================================================
+   PROJECT VIDEO RIJ - Video en keywordskaartje naast elkaar
+   ============================================================ */
 .project-video-row {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 30px;
-    justify-content: center;
-    flex-wrap: wrap;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;            /* Omlaag bij kleine schermen */
 }
 
-
+/* ============================================================
+   PROJECT KEYWORDS KAARTJE - Donker zijpaneel met tags
+   ============================================================ */
 .project-keywords {
-    background-color: #33251B;
-    border-radius: 10px;
-    padding: 20px;
-    min-width: 200px;
-    max-width: 260px;
-    text-align: left;
-    border: 2px solid #857B73;
-    align-self: center;
+  background-color: #33251B;
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 200px;
+  max-width: 260px;
+  text-align: left;
+  border: 2px solid #857B73;
+  align-self: center;
 }
 
 .project-keywords h3 {
-    color: #fff;
-    margin: 0 0 16px 0;
-    font-size: 16px;
-    border-bottom: 1px solid #857B73;
-    padding-bottom: 8px;
+  color: #fff;
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  border-bottom: 1px solid #857B73; /* Scheidingslijn onder de titel */
+  padding-bottom: 8px;
 }
 
 .keyword-group {
-    margin-bottom: 12px;
+  margin-bottom: 12px;
 }
 
+/* Klein grijs label boven een groep tags (bijv. "Taal", "Engine") */
 .kw-label {
-    display: block;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #857B73;
-    margin-bottom: 5px;
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;  /* Alles in hoofdletters */
+  letter-spacing: 0.08em;     /* Iets meer ruimte tussen letters */
+  color: #857B73;
+  margin-bottom: 5px;
 }
 
+/* Individuele tag/badge */
 .keyword {
-    display: inline-block;
-    background-color: #857B73;
-    color: #fff;
-    border-radius: 5px;
-    padding: 3px 10px;
-    font-size: 13px;
-    margin: 2px 3px 2px 0;
+  display: inline-block;
+  background-color: #857B73;
+  color: #fff;
+  border-radius: 5px;
+  padding: 3px 10px;
+  font-size: 13px;
+  margin: 2px 3px 2px 0;
 }
 
-.text-padding{
+/* ============================================================
+   TEKST OPMAAK HULPKLASSEN
+   ============================================================ */
+
+/* Geeft tekst extra ruimte aan de zijkanten */
+.text-padding {
   padding-right: 200px;
   padding-left: 200px;
 }
 
-.about-container{
+.about-container {
   padding: 50px;
-  
 }
 
-.welkom-title{
+/* Welkomstitels en tekst */
+.welkom-title {
   color: #fff;
 }
 
@@ -390,40 +448,51 @@ section {
   color: #fff;
 }
 
-.project-text{
+/* Gecentreerde tekst in een projectsectie */
+.project-text {
   display: flex;
   justify-content: center;
-  align-items: center;  
+  align-items: center;
   text-align: center;
   height: 100%;
   padding: 2rem;
-  flex-direction: column;  
+  flex-direction: column;
 }
 
+/* ============================================================
+   LINKS - Geen onderstreping standaard, wel bij hover
+   ============================================================ */
 a.textDecrative {
-    text-decoration: none;
+  text-decoration: none;
 }
 
-.textDecrative:hover{
-    text-decoration: underline;
-    text-decoration-color: #33251B;
+.textDecrative:hover {
+  text-decoration: underline;
+  text-decoration-color: #33251B;
 }
 
+/* ============================================================
+   HORIZONTALE LIJN - Scheidingslijn tussen secties
+   ============================================================ */
 hr {
   border: 1px solid #857B73;
   margin: 30px auto;
   width: 80%;
 }
 
-.projects-container{
+/* ============================================================
+   PROJECTEN OVERZICHT - Grid van 3 kolommen met projecticoontjes
+   ============================================================ */
+.projects-container {
   display: grid;
-  grid-template-columns: repeat(3, 2fr); /* 4 columns */
+  grid-template-columns: repeat(3, 2fr); /* 3 gelijke kolommen */
   gap: 20px;
   max-width: 1000px;
   margin: 0 auto;
   justify-items: center;
 }
 
+/* Icoontjes van projecten */
 .project-item img {
   width: 150px;
   height: 150px;
@@ -431,38 +500,62 @@ hr {
   border-radius: 10px;
 }
 
-.MoreProjects{
+/* ============================================================
+   MEER PROJECTEN KNOP
+   ============================================================ */
+.MoreProjects {
   margin-top: 50px;
   padding: 5px;
   padding-left: 10px;
-  padding-right: 10px; 
+  padding-right: 10px;
   border: none;
-  background-color: #33251B; 
+  background-color: #33251B;
   color: #857B73;
   cursor: pointer;
   border-radius: 5px;
 }
 
-.MoreProjects:hover{
+.MoreProjects:hover {
   text-decoration: underline;
 }
 
-.visualSheet{
+/* ============================================================
+   VISUEEL OVERZICHT AFBEELDING (bijv. visual sheet/diagram)
+   ============================================================ */
+.visualSheet {
   padding: 50px;
   width: 850px;
   height: 500px;
 }
 
-.explainP{
-
+/* ============================================================
+   TEKST & AFBEELDING NAAST ELKAAR - Flexbox layout
+   ============================================================ */
+.container-textAndImage {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
 }
 
+
+
+.container-textAndImage img {
+  flex: 1;
+  max-width: 55%;             /* Afbeelding mag maximaal 55% van de breedte innemen */
+  border-radius: 8px;
+}
+
+/* ============================================================
+   VAARDIGHEDEN - Kaartjes naast elkaar
+   ============================================================ */
 .skills-container {
   display: flex;
   justify-content: center;
   gap: 20px;
 }
 
+/* Individuele vaardigheidskaart */
 .skill-card {
   background-color: #33251B;
   padding: 20px;
@@ -471,32 +564,41 @@ hr {
   border: 2px solid #857B73;
 }
 
-.contact{
+/* ============================================================
+   CONTACT & SOCIALS IN DE FOOTER
+   ============================================================ */
+
+/* Contactblok rechts in de footer */
+.contact {
   position: absolute;
   right: 200px;
-  
 }
 
-.ContactText{
+.ContactText {
   font-size: 30px;
 }
 
-.socials{
+/* Sociale media links links in de footer */
+.socials {
   position: absolute;
   left: 200px;
   font-size: 30px;
 }
 
-.socialsLogo{
+.socialsLogo {
   width: 60px;
   height: 60px;
 }
 
-.copyright{
+/* Copyright tekst onderaan */
+.copyright {
   position: relative;
   bottom: -130px;
 }
 
+/* ============================================================
+   FOOTER - Onderste balk, zelfde stijl als de header
+   ============================================================ */
 footer {
   position: relative;
   text-align: center;
@@ -507,10 +609,17 @@ footer {
   background-size: cover;
   background-size: 100% 100%;
   color: #fff;
-  box-shadow: 3px -3px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 3px -3px 5px rgba(0, 0, 0, 0.1); /* Schaduw aan de BOVENkant (negatieve y-waarde) */
 }
 
+/* ============================================================
+   RESPONSIVE - Mobiele aanpassingen voor schermen ≤ 768px
+   Alles wat absoluut gepositioneerd was wordt hier statisch,
+   zodat het netjes onder elkaar valt op een smal scherm.
+   ============================================================ */
 @media (max-width: 768px) {
+
+  /* Header wordt een kolom in plaats van een rij */
   header {
     flex-direction: column;
     align-items: center;
@@ -526,6 +635,7 @@ footer {
     margin-top: 10px;
   }
 
+  /* Absoluut gepositioneerde elementen worden normaal geplaatst */
   .welcomeText,
   .SelfPhoto,
   .git-image,
@@ -540,7 +650,7 @@ footer {
     text-align: center;
   }
 
- 
+  /* Navigatieknoppen blijven naast elkaar (inline) */
   .CV,
   .projects-go,
   .button-about {
@@ -553,6 +663,7 @@ footer {
     padding-right: 0;
   }
 
+  /* Over mij wordt een kolom op mobiel */
   #AboutMe {
     flex-direction: column;
     align-items: center;
@@ -564,28 +675,30 @@ footer {
     max-width: 300px;
   }
 
-  
+  /* Secties krijgen smallere marges en worden gecentreerd */
   section {
     margin-left: 10px;
     margin-right: 10px;
     padding: 15px;
     display: flex;
-    flex-direction: column; 
-    align-items: center; 
-    box-sizing: border-box; 
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
   }
 
+  /* Video en keywords onder elkaar op mobiel */
   .project-video-row {
-        flex-direction: column;
-        align-items: center;
-    }
+    flex-direction: column;
+    align-items: center;
+  }
 
-    .project-keywords {
-        max-width: 100%;
-        width: 100%;
-        box-sizing: border-box;
-    }
+  .project-keywords {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
 
+  /* Minder zijpadding voor tekst op mobiel */
   .text-padding {
     padding-left: 10px;
     padding-right: 10px;
@@ -600,19 +713,20 @@ footer {
     width: 100%;
   }
 
-  
-  video, 
-  .GameplayPic, 
-  .vpPic, 
-  .visualSheet, 
+  /* Alle media-elementen schalen mee op mobiel */
+  video,
+  .GameplayPic,
+  .vpPic,
+  .visualSheet,
   .about-image img {
     width: 100%;
     max-width: 100%;
-    height: auto; 
+    height: auto;
     display: block;
-    margin-top: 15px; /
+    margin-top: 15px;
   }
 
+  /* Screenshots worden een kolom op mobiel */
   .GameplayPicOther {
     flex-direction: column;
     padding-right: 0;
@@ -624,15 +738,18 @@ footer {
     height: auto;
   }
 
+  /* Projectgrid wordt 1 kolom op mobiel */
   .projects-container {
-    grid-template-columns: 1fr; 
+    grid-template-columns: 1fr;
   }
 
+  /* Vaardigheidskaarten worden een kolom op mobiel */
   .skills-container {
     flex-direction: column;
     align-items: center;
   }
 
+  /* Footer wordt gecentreerd en past zijn hoogte aan */
   footer {
     display: flex;
     flex-direction: column;
@@ -643,7 +760,10 @@ footer {
     gap: 15px;
   }
 
-  .socials, .contact, .copyright {
+  /* Contact, socials en copyright worden statisch geplaatst */
+  .socials,
+  .contact,
+  .copyright {
     position: static;
   }
 }
