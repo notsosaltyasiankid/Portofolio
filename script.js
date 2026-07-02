@@ -9,7 +9,7 @@ const Project = document.getElementById("projects");
 const About = document.getElementById("AboutMe")
 
 buttonProjects.onclick = function(){
-    nav.scrollIntoView({ behavior: "smooth" })
+    nav.scrollIntoView({ behavior: "instant" })
     nav.style.visibility = "visible";
     nav.style.opacity = 1;
     body.style.overflow = "hidden";
