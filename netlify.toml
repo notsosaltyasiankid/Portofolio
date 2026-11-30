@@ -1,0 +1,11 @@
+[[redirects]]
+  from = "/blog"
+  to = "https://bloggingwithalex.netlify.app/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/*"
+  to = "https://bloggingwithalex.netlify.app/:splat"
+  status = 200
+  force = true
